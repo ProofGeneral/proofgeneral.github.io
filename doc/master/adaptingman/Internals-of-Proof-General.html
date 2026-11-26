@@ -849,19 +849,23 @@ object files, used by Coq).
 functions <code>proof-extend-queue</code> and <code>proof-shell-exec-loop</code>.
 </p>
 <dl>
-<dt><a class="anchor" id="index-proof_002dextend_002dqueue"></a><u>Function:</u> <b>proof-extend-queue</b><i> end queueitems</i></dt>
-<dd><p>Extend the current queue with <var>queueitems</var>, queue end <var>end</var>.<br>
+<dt><a class="anchor" id="index-proof_002dextend_002dqueue"></a><u>Function:</u> <b>proof-extend-queue</b><i> end queueitems-arg</i></dt>
+<dd><p>Extend the current queue with <var>queueitems-arg</var>, queue end <var>end</var>.<br>
 To make sense, the commands should correspond to processing actions
 for processing a region from (buffer-queue-or-locked-end) to <var>end</var>.
-The queue mode is set to <code>advancing</code>
+The queue mode is set to <code>advancing</code>.
+The functions on <code>proof-shell-extend-queue-hook</code> see <var>queueitems-arg</var>
+in the dynamically bound variable <code>queueitems</code> and may modify it.
 </p></dd></dl>
 
 <dl>
-<dt><a class="anchor" id="index-proof_002dextend_002dqueue-1"></a><u>Function:</u> <b>proof-extend-queue</b><i> end queueitems</i></dt>
-<dd><p>Extend the current queue with <var>queueitems</var>, queue end <var>end</var>.<br>
+<dt><a class="anchor" id="index-proof_002dextend_002dqueue-1"></a><u>Function:</u> <b>proof-extend-queue</b><i> end queueitems-arg</i></dt>
+<dd><p>Extend the current queue with <var>queueitems-arg</var>, queue end <var>end</var>.<br>
 To make sense, the commands should correspond to processing actions
 for processing a region from (buffer-queue-or-locked-end) to <var>end</var>.
-The queue mode is set to <code>advancing</code>
+The queue mode is set to <code>advancing</code>.
+The functions on <code>proof-shell-extend-queue-hook</code> see <var>queueitems-arg</var>
+in the dynamically bound variable <code>queueitems</code> and may modify it.
 </p></dd></dl>
 <a class="anchor" id="index-proof_002daction_002dlist-1"></a>
 <dl>
@@ -889,18 +893,19 @@ contains only invisible elements for Prooftree synchronization.
 by the low-level function <code>proof-shell-insert</code>.  
 </p>
 <dl>
-<dt><a class="anchor" id="index-proof_002dshell_002dinsert"></a><u>Function:</u> <b>proof-shell-insert</b><i> strings action &amp;optional scriptspan</i></dt>
+<dt><a class="anchor" id="index-proof_002dshell_002dinsert"></a><u>Function:</u> <b>proof-shell-insert</b><i> strings action-arg &amp;optional scriptspan-arg</i></dt>
 <dd><p>Insert <var>strings</var> at the end of the proof shell, call <code>scomint-send-input</code>.
 </p>
 <p><var>strings</var> is a list of strings (which will be concatenated), or a
 single string.
 </p>
-<p>The <var>action</var> argument is a symbol which is typically the name of a
+<p>The <var>action-arg</var> argument is a symbol which is typically the name of a
 callback for when each string has been processed.
 </p>
-<p>This calls <code>proof-shell-insert-hook</code>.  The arguments <var>action</var> and
-<var>scriptspan</var> may be examined by the hook to determine how to modify
-the string variable (exploiting dynamic scoping) which will be
+<p>This calls <code>proof-shell-insert-hook</code>.  The hook functions see
+<var>action-arg</var> and <var>scriptspan-arg</var> in the dynamically bound variables
+<code>action</code> and <code>scriptspan</code>, which they may examine to determine how
+to modify the dynamically bound variable <code>string</code>, which will be
 the command actually sent to the shell.
 </p>
 <p>Note that the hook is not called for the empty (null) string
@@ -1280,7 +1285,7 @@ Reference Manual.  I recommend using the source-level debugger
 </div>
 <p>
  <font size="-1">
-  This document was generated on <i>November 18, 2026</i> using <a href="http://www.nongnu.org/texi2html/"><i>texi2html 1.82</i></a>.
+  This document was generated on <i>November 26, 2026</i> using <a href="http://www.nongnu.org/texi2html/"><i>texi2html 1.82</i></a>.
  </font>
  <br>
 
