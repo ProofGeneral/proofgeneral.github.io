@@ -78,7 +78,9 @@ and highlight the hypotheses.
 </td></tr>
 <tr><td align="left" valign="top"><a href="#Folding-and-highlighting-hypotheses">10.13 Folding and highlighting hypotheses</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
 </td></tr>
-<tr><td align="left" valign="top"><a href="#Opam_002dswitch_002dmode-support">10.14 Opam-switch-mode support</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
+<tr><td align="left" valign="top"><a href="#Choosing-Rocq">10.14 Choosing Rocq</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
+</td></tr>
+<tr><td align="left" valign="top"><a href="#Opam_002dswitch_002dmode-support">10.15 Opam-switch-mode support</a></td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
 </td></tr>
 </table>
 
@@ -1439,9 +1441,83 @@ Hypotheses</code>.  Elsewhere than in the goals buffer, they work on the
 hypothesis named by the identifier at point.
 </p>
 <hr size="6">
+<a class="anchor" id="Choosing-Rocq"></a>
+<a class="anchor" id="Choosing-Rocq-1"></a>
+<h2 class="section">10.14 Choosing Rocq</h2>
+<a class="anchor" id="index-Rocq-version"></a>
+<a class="anchor" id="index-Coq-version"></a>
+<a class="anchor" id="index-coq_002dprog_002dname"></a>
+<a class="anchor" id="index-proof_002dprog_002dname_002dask-1"></a>
+<a class="anchor" id="index-coq_002dset_002drocq"></a>
+
+<p>An installation of Rocq is designated by its program <code>rocq</code> (or
+<code>coqtop</code> for Coq 8); the compiler and the dependency analyzer of
+the automatic compilation are the ones next to it.  The Rocq of a file
+is, in this order:
+</p><ol>
+<li>
+the one you are asked for if <code>proof-prog-name-ask</code> is non-nil,
+each time Coq starts;
+</li><li>
+the one chosen in the menu &lsquo;<samp>Coq &gt; Rocq Version</samp>&rsquo; (command
+<code>coq-set-rocq</code>), for the session;
+</li><li>
+<code>coq-prog-name</code>, if non-nil (with customize, <code>setq</code>, or a
+file or directory variable);
+</li><li>
+the one found in the <code>PATH</code>.
+</li></ol>
+
+<p>The Rocq is a setting of the project: all the files under the same
+<code>_CoqProject</code> are checked by the same Rocq, which compiles their
+libraries.  Without project file, the project is the repository of the
+file, of any version control system with a root, like Git or Mercurial
+(a Git submodule is a repository of its own), unless it is your home
+directory or above it; without either, the file is a project of its
+own.  They are looked for in the directory of the file and its
+parents only.  The
+menu lists the Rocq of each opam switch, the one of the <code>PATH</code> and
+any other executable you designate, with their versions; &lsquo;<samp>Look
+Again for Installations</samp>&rsquo; takes a new opam switch into account.  For a
+remote file (see <a href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Remote-Files.html#Remote-Files">(emacs)Remote Files</a> section &lsquo;Remote Files&rsquo; in <cite>The GNU Emacs Manual</cite>), the
+installations are those of its host, where Coq runs.
+Choosing another Rocq stops Coq if it runs for a file of the project,
+after confirmation if the file goes back to its beginning: the next
+command starts the new Rocq.  The choice holds for all the files of the
+project, for the session: it takes precedence over <code>coq-prog-name</code>,
+which is not changed, and a &lsquo;<tt>.dir-locals.el</tt>&rsquo; file is never
+written.  The answer to
+<code>proof-prog-name-ask</code> becomes the choice of the project too.
+</p>
+<a class="anchor" id="index-coq_002dsave_002drocq"></a>
+<a class="anchor" id="index-_002edir_002dlocals_002d2_002eel"></a>
+<p>To keep the Rocq of a project for the next sessions, &lsquo;<samp>Save for
+the Project (personal)</samp>&rsquo; (command <code>coq-save-rocq</code>) sets
+<code>coq-prog-name</code> in the file &lsquo;<tt>.dir-locals-2.el</tt>&rsquo; of the root
+of the project (Emacs 26 or later).  Not for a file without project
+file nor repository: its directory variables would apply to every Coq
+file below its directory, create a &lsquo;<tt>_CoqProject</tt>&rsquo;, even empty,
+instead.  Saved in the root of a repository, the Rocq applies to the
+projects inside without directory variables of their own.  This file
+of directory variables is read after &lsquo;<tt>.dir-locals.el</tt>&rsquo; and is meant
+to be personal: do not version it, since the Rocq installed differs
+from one user to the other, add it to &lsquo;<tt>.git/info/exclude</tt>&rsquo; for
+instance.  Emacs asks whether to apply it, since it runs a program;
+answer <kbd>!</kbd> to stop asking.  Emacs does not read the directory
+variables of remote files unless <code>enable-remote-dir-locals</code> is
+non-nil: the Rocq of a remote project is not saved otherwise.  Beware
+that Emacs reads the directory variables of the closest directory only:
+creating this file in the root of the project hides those of a parent
+directory, you are asked for confirmation.  Other personal settings,
+like options of Rocq you do not want to version, may go in this file
+too, by hand (see <a href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Directory-Variables.html#Directory-Variables">(emacs)Directory Variables</a> section &lsquo;Directory Variables&rsquo; in <cite>The GNU Emacs Manual</cite>); the options shared by the users of a project go in its
+&lsquo;<tt>_CoqProject</tt>&rsquo;.  Writing <code>coq-prog-name</code> in a file variable of
+a script still works, but it is not personal.
+</p>
+<hr size="6">
 <a class="anchor" id="Opam_002dswitch_002dmode-support"></a>
 <a class="anchor" id="Opam_002dswitch_002dmode-support-1"></a>
-<h2 class="section">10.14 Opam-switch-mode support</h2>
+<h2 class="section">10.15 Opam-switch-mode support</h2>
 <a class="anchor" id="index-opam_002dswitch_002dmode-support"></a>
 
 <p>Coq can be installed using <code>opam</code> (the OCaml package manager),
@@ -1488,7 +1564,7 @@ different Coq version from a different opam switch.
 </div>
 <p>
  <font size="-1">
-  This document was generated on <i>December 1, 2026</i> using <a href="http://www.nongnu.org/texi2html/"><i>texi2html 1.82</i></a>.
+  This document was generated on <i>December 13, 2026</i> using <a href="http://www.nongnu.org/texi2html/"><i>texi2html 1.82</i></a>.
  </font>
  <br>
 

@@ -119,12 +119,14 @@ the file.
 trick is applicable to other provers. 
 </p>
 <p><b>Remark 2:</b> For Coq specifically, there is a recommended other way of
-configuring Coq command-line options: project files (<a href="/doc/master/userman/Coq-Proof-General#Using-the-Coq-project-file">Using the Coq project file</a>). However file variables are useful to set a specific
-<code>coqtop</code> executable, or for defining file-specific command-line
-options. Actually, since project files are intended to be included in
-the distribution of a library (and included in its repository), the file
-variables can be used to set non versioned options like
-<code>coq-prog-name</code>.
+configuring Coq command-line options: project files (<a href="/doc/master/userman/Coq-Proof-General#Using-the-Coq-project-file">Using the Coq project file</a>). However file variables are useful for defining
+file-specific command-line options, like the load path of a file
+without project file: the menu entry &lsquo;<samp>Coq -&gt; COQ PROG (ARGS) -&gt; Set
+Coq Args for this File</samp>&rsquo; (command <code>coq-ask-insert-coq-args</code>) asks
+them and writes them in file variables, unless a project file gives
+them.  File variables are versioned with the file: the Rocq executable
+is better chosen with the menu &lsquo;<samp>Rocq Version</samp>&rsquo; and kept in the
+personal file &lsquo;<tt>.dir-locals-2.el</tt>&rsquo; (see section <a href="/doc/master/userman/Coq-Proof-General#Choosing-Rocq">Choosing Rocq</a>).
 </p>
 <p><b>Remark 3:</b> For obvious security reasons, when emacs reads file
 variables, it asks for permission to the user before applying the
@@ -134,22 +136,22 @@ hand.
 </p>
 <p>Let us take a concrete example: suppose the makefile for &lsquo;<tt>foo.v</tt>&rsquo; is
 located in directory &lsquo;<tt>.../dir/</tt>&rsquo;, you need the right compile command
-in the <code>compile-command</code> emacs variable. Moreover suppose that you
-want <code>coqtop</code> to be found in a non standard directory. To put these
-values in file variables, here is what you should put at the end of
-&lsquo;<tt>foo.v</tt>&rsquo;:
+in the <code>compile-command</code> emacs variable. Moreover suppose that
+&lsquo;<tt>foo.v</tt>&rsquo; needs the library of &lsquo;<tt>.../dir/theories/</tt>&rsquo;, with the
+logical name <code>Theories</code>. To put these values in file variables, here
+is what you should put at the end of &lsquo;<tt>foo.v</tt>&rsquo;:
 </p>
 <table><tr><td>&nbsp;</td><td><pre class="lisp">(* 
 *** Local Variables: ***
-*** coq-prog-name: &quot;../../coqsrc/bin/coqtop&quot; ***
+*** coq-load-path: ((&quot;../theories&quot; &quot;Theories&quot;)) ***
 *** compile-command: &quot;make -C .. -k bar/foo.vo&quot; ***
 *** End:***
 *)
 </pre></td></tr></table>
 
 <p>And then the right call to make will be done if you use the <kbd>M-x
-compile</kbd> command, and the correct <code>coqtop</code> will be called by
-ProofGeneral. Note that the lines are commented in order to be ignored
+compile</kbd> command, and Rocq will find the library of
+&lsquo;<tt>.../dir/theories/</tt>&rsquo;. Note that the lines are commented in order to be ignored
 by the proof assistant. It is possible to use this mechanism for all
 variables, see <a href="https://www.gnu.org/software/emacs/manual/html_node/emacs/File-Variables.html#File-Variables">(emacs)File Variables</a>.
 </p>
@@ -160,8 +162,7 @@ executable, <em>not the options</em>.
 see <a href="https://www.gnu.org/software/emacs/manual/html_node/emacs/Directory-Variables.html#Directory-Variables">(emacs)Directory Variables</a>. You can achieve almost the same
 as above for all the files of a directory by storing
 </p>
-<table><tr><td>&nbsp;</td><td><pre class="lisp">((coq-mode . ((coq-prog-name . &quot;/home/xxx/yyy/coqsrc/bin/coqtop&quot;)
-              (compile-command . &quot;make -C .. -k&quot;))))
+<table><tr><td>&nbsp;</td><td><pre class="lisp">((coq-mode . ((compile-command . &quot;make -C .. -k&quot;))))
 </pre></td></tr></table>
 
 <p>into the file <code>.dir-locals.el</code> in one of the parent directories.
@@ -211,7 +212,7 @@ mode you can expand an abbreviation by pressing <kbd>C-x '</kbd>
 </div>
 <p>
  <font size="-1">
-  This document was generated on <i>December 1, 2026</i> using <a href="http://www.nongnu.org/texi2html/"><i>texi2html 1.82</i></a>.
+  This document was generated on <i>December 13, 2026</i> using <a href="http://www.nongnu.org/texi2html/"><i>texi2html 1.82</i></a>.
  </font>
  <br>
 
