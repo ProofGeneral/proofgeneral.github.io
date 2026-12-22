@@ -211,6 +211,25 @@ Goal Selector=!'&quot;</code> passes <code>-set</code> and <code>Default Goal Se
 There is no escape character. See Rocq Documentation, section
 <a href="https://coq.inria.fr/distrib/current/refman/practical-tools/utilities.html#quoting-arguments-to-rocq-c">Quoting arguments to rocq c</a>.
 </p>
+<a class="anchor" id="index-coq_002dcreate_002dproject_002dfile"></a>
+<p>To create a project file, use the menu entry &lsquo;<samp>Coq -&gt; COQ PROG
+(ARGS) -&gt; Create Project File</samp>&rsquo; (command <code>coq-create-project-file</code>).
+It creates &lsquo;<tt>_CoqProject</tt>&rsquo; in the root of the repository of the
+current file, or else in its directory, with the single line
+<code>-R . NAME</code>: the file &lsquo;<tt>DIR/FILE.v</tt>&rsquo; of this root is then the
+module <code>NAME.DIR.FILE</code>, and <code>Require</code> finds the files of the
+project.  It asks <code>NAME</code>, starting with the name of the root
+directory; erased, it is the empty name, <code>-R . &quot;&quot;</code>, and the file is
+the module <code>DIR.FILE</code>.  Proof General reads the new file in the
+buffers of the project, and kills Rocq if it runs one of them.  The new
+file is shown in another window, with comments explaining its syntax.
+Like any project file, it is read when a &lsquo;<tt>.v</tt>&rsquo; file is opened: after
+a change, reopen the &lsquo;<tt>.v</tt>&rsquo; files and restart Rocq.  Files compiled before
+have other logical names, Rocq refuses them: delete them with
+&lsquo;<samp>Coq -&gt; Auto Compilation -&gt; Clean Compiled Files</samp>&rsquo;
+(see section <a href="#Multiple-File-Support">Multiple File Support</a>).  In a repository without project
+file, Proof General suggests this command when it opens a file.
+</p>
 <p>For backward compatibility, one can also configure the load path
 with the option <code>coq-load-path</code>, but this is not compatible
 with <code>CoqIde</code> or <code>coq_makefile</code>.
@@ -438,6 +457,19 @@ the menu entry <code>Abort Background Compilation</code> (menu
 <code>Coq -&gt; Auto Compilation</code>) or kill the Coq toplevel via
 <code>C-c C-x</code> (<code>proof-shell-exit</code>). To abort synchronous
 single threaded compilation, simply hit <code>C-g</code>.
+</p>
+<a class="anchor" id="index-coq_002dclean_002dcompiled_002dfiles"></a>
+<p>Rocq refuses the files compiled by another version of Rocq, by Rocq
+compiled by another version of OCaml, or with another logical name,
+and automatic compilation does not recompile them if they are more
+recent than their sources: Proof General then suggests the menu entry
+&lsquo;<samp>Coq -&gt; Auto Compilation -&gt; Clean Compiled Files</samp>&rsquo; (command
+<code>coq-clean-compiled-files</code>).  It runs <code>make clean</code> if a
+makefile is in the root of the project (the directory of its project
+file, or else of its repository), otherwise it deletes, after
+confirmation, the &lsquo;<tt>.vo</tt>&rsquo;, &lsquo;<tt>.vos</tt>&rsquo;, &lsquo;<tt>.vok</tt>&rsquo;, &lsquo;<tt>.vio</tt>&rsquo;,
+&lsquo;<tt>.glob</tt>&rsquo; and &lsquo;<tt>.aux</tt>&rsquo; files next to a &lsquo;<tt>.v</tt>&rsquo; file of the
+project.
 </p>
 
 <table class="menu" border="0" cellspacing="0">
@@ -1564,7 +1596,7 @@ different Coq version from a different opam switch.
 </div>
 <p>
  <font size="-1">
-  This document was generated on <i>December 16, 2026</i> using <a href="http://www.nongnu.org/texi2html/"><i>texi2html 1.82</i></a>.
+  This document was generated on <i>December 22, 2026</i> using <a href="http://www.nongnu.org/texi2html/"><i>texi2html 1.82</i></a>.
  </font>
  <br>
 
